@@ -29,6 +29,8 @@ if (($_GET['action'] ?? '') === 'services') {
     echo json_encode($services, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
     exit;
 }
+
+require_once __DIR__ . '/auth.php';
 ?>
 <!doctype html>
 <html lang="en">
@@ -161,6 +163,17 @@ if (($_GET['action'] ?? '') === 'services') {
                     <li class="nav-item"><a class="nav-link" href="#services">What we do</a></li>
                     <li class="nav-item"><a class="nav-link" href="#work">Our work</a></li>
                     <li class="nav-item"><a class="nav-link" href="#about">About us</a></li>
+                    <?php if (isLoggedIn()): ?>
+                        <li class="nav-item"><span class="nav-link">Hi, <?= htmlspecialchars(currentUserName(), ENT_QUOTES, 'UTF-8') ?></span></li>
+                        <li class="nav-item">
+                            <form action="Logout.php" method="post" class="m-0">
+                                <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(csrfToken(), ENT_QUOTES, 'UTF-8') ?>">
+                                <button class="nav-link border-0 bg-transparent" type="submit">Log out</button>
+                            </form>
+                        </li>
+                    <?php else: ?>
+                        <li class="nav-item"><a class="nav-link" href="Login.php">Log in</a></li>
+                    <?php endif; ?>
                     <li class="nav-item ms-lg-2 mt-2 mt-lg-0"><a class="btn btn-lime btn-sm px-4 py-2" href="#contact">Let's talk <i class="bi bi-arrow-up-right ms-1" aria-hidden="true"></i></a></li>
                 </ul>
             </div>
